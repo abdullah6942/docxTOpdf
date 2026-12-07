@@ -20,36 +20,18 @@ A beautiful and user-friendly Streamlit web application that converts DOCX files
 ### For Streamlit Cloud Deployment:
 - No additional prerequisites - LibreOffice is automatically installed
 
-## Installation
+## Run locally
 
-1. **Activate the virtual environment** (if not already activated):
-   ```bash
-   .\decx_env\Scripts\activate
-   ```
+```bash
+git clone https://github.com/abdullah6942/docxTOpdf.git
+cd docxTOpdf
+python -m venv .venv
+.venv\Scriptsctivate        # macOS/Linux: source .venv/bin/activate
+pip install streamlit docx2pdf
+streamlit run convert.py
+```
 
-2. **Install Streamlit** (if not already installed):
-   ```bash
-   pip install streamlit
-   ```
-
-## Running the Application
-
-1. **Navigate to the project directory**:
-   ```bash
-   cd C:\Users\abdul\OneDrive\Desktop\docs
-   ```
-
-2. **Activate the virtual environment**:
-   ```bash
-   .\decx_env\Scripts\activate
-   ```
-
-3. **Run the Streamlit app**:
-   ```bash
-   streamlit run convert.py
-   ```
-
-4. **Open your browser**: The app will automatically open at `http://localhost:8501`
+The app opens at `http://localhost:8501`.
 
 ## Usage
 
@@ -60,11 +42,12 @@ A beautiful and user-friendly Streamlit web application that converts DOCX files
 ## File Structure
 
 ```
-docs/
-├── convert.py           # Main Streamlit application
-├── requirements.txt     # Python dependencies
-├── README.md           # This file
-└── decx_env/           # Virtual environment
+docxTOpdf/
+├── convert.py        # Streamlit app
+├── requirements.txt  # Python dependencies
+├── packages.txt      # System packages for Streamlit Cloud (LibreOffice)
+├── DEPLOYMENT.md     # Streamlit Cloud deployment guide
+└── run_app.bat       # Windows launcher
 ```
 
 ## Dependencies
@@ -90,7 +73,7 @@ The `packages.txt` file will automatically install LibreOffice on the Streamlit 
 - **Solution**: Install LibreOffice from [libreoffice.org](https://www.libreoffice.org/download/download/) OR ensure Microsoft Word is installed
 
 ### Issue: "Module not found"
-- **Solution**: Make sure you've activated the virtual environment and installed all dependencies
+- **Solution**: Make sure the virtual environment is active and installed all dependencies
 
 ### Issue: "Conversion failed"
 - **Solution**: Ensure the DOCX file is not corrupted and is a valid Word document
